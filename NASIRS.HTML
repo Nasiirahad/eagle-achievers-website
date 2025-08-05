@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagle Achievers - The Last System For Your Best Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .eagle-3d {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            animation: eagle-fly 6s ease-in-out infinite;
+        }
+        
+        @keyframes eagle-fly {
+            0%, 100% { 
+                transform: rotateY(0deg) rotateX(0deg) translateZ(0px);
+            }
+            25% { 
+                transform: rotateY(15deg) rotateX(5deg) translateZ(20px);
+            }
+            50% { 
+                transform: rotateY(0deg) rotateX(-5deg) translateZ(40px);
+            }
+            75% { 
+                transform: rotateY(-15deg) rotateX(5deg) translateZ(20px);
+            }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .premium-card:hover::before {
+            left: 100%;
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid white;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: particle-float 8s linear infinite;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .whatsapp-pulse {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: whatsapp-bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-pulse:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes whatsapp-bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .course-price {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 60px;
+            color: #667eea;
+            font-family: serif;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Particles -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 nav-blur">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4" data-aos="fade-right">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-600 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                            EAGLE ACHIEVERS
+                        </h1>
+                        <p class="text-sm text-gray-600 font-medium">The Last System For Your Best Life</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden lg:flex space-x-8" data-aos="fade-left">
+                    <a href="#home" class="text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#courses" class="text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 relative group">
+                        Explore Courses
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#packages" class="text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 relative group">
+                        Packages
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-700 hover:text-purple-600 font-medium transition-all duration-300 relative group">
+                        About Us
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <button class="btn-premium" id="loginSignupBtn">
+                        <i class="fas fa-user mr-2"></i>Login/Signup
+                    </button>
+                </nav>
+                
+                <button class="lg:hidden text-gray-700 text-xl" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl lg:hidden z-50" id="mobileMenu">
+            <div class="p-6">
+                <button class="absolute top-4 right-4 text-gray-600 text-xl" id="closeMobileMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+                <nav class="mt-12 space-y-6">
+                    <a href="#home" class="block text-gray-700 hover:text-purple-600 font-medium text-lg transition">Home</a>
+                    <a href="#courses" class="block text-gray-700 hover:text-purple-600 font-medium text-lg transition">Explore Courses</a>
+                    <a href="#packages" class="block text-gray-700 hover:text-purple-600 font-medium text-lg transition">Packages</a>
+                    <a href="#about" class="block text-gray-700 hover:text-purple-600 font-medium text-lg transition">About Us</a>
+                    <button class="btn-premium w-full mt-6" id="mobileLoginSignupBtn">
+                        <i class="fas fa-user mr-2"></i>Login/Signup
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="eagle-3d mb-8" data-aos="zoom-in" data-aos-duration="1000">
+                <svg width="150" height="150" viewBox="0 0 150 150" class="mx-auto drop-shadow-2xl">
+                    <defs>
+                        <linearGradient id="eagleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#f8fafc;stop-opacity:0.9" />
+                            <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.8" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M75 15 L95 35 L120 30 L105 55 L130 75 L105 95 L120 120 L95 115 L75 135 L55 115 L30 120 L45 95 L20 75 L45 55 L30 30 L55 35 Z" 
+                          fill="url(#eagleGradient)" stroke="white" stroke-width="2"/>
+                    <circle cx="75" cy="75" r="30" fill="white" opacity="0.9"/>
+                    <path d="M60 70 Q75 60 90 70 Q75 80 60 70" fill="#667eea"/>
+                    <circle cx="70" cy="65" r="3" fill="#667eea"/>
+                    <circle cx="80" cy="65" r="3" fill="#667eea"/>
+                </svg>
+            </div>
+            
+            <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-white mb-6 typing-animation leading-tight" data-aos="fade-up" data-aos-delay="500">
+                Learn. Grow. Dominate.
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="800">
+                Transform your life with our premium courses designed to unlock your potential and achieve extraordinary success in the digital age.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center" data-aos="fade-up" data-aos-delay="1000">
+                <button class="glass-card text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-purple-600 transition-all duration-300 transform hover:scale-105" onclick="document.querySelector('#courses').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-rocket mr-3"></i>Start Your Journey
+                </button>
+                <button class="border-2 border-white text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white hover:text-purple-600 transition-all duration-300 transform hover:scale-105" id="watchDemoBtn">
+                    <i class="fas fa-play mr-3"></i>Watch Demo
+                </button>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20" data-aos="fade-up" data-aos-delay="1200">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="stats-counter" data-count="10000">0</div>
+                    <p class="text-white/80 font-medium">Students</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="stats-counter" data-count="50">0</div>
+                    <p class="text-white/80 font-medium">Courses</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="stats-counter" data-count="95">0</div>
+                    <p class="text-white/80 font-medium">Success Rate</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="stats-counter" data-count="24">0</div>
+                    <p class="text-white/80 font-medium">Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">Why Choose Eagle Achievers?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Experience the difference with our premium features designed for your success</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="premium-card p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-money-bill-wave text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Money-Back Guarantee</h3>
+                    <p class="text-gray-600 leading-relaxed">100% satisfaction guaranteed or get your money back within 30 days. No questions asked, no hassle.</p>
+                    <div class="mt-6">
+                        <span class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold">30-Day Guarantee</span>
+                    </div>
+                </div>
+                
+                <div class="premium-card p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-user-tie text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Personal Career Coaching</h3>
+                    <p class="text-gray-600 leading-relaxed">One-on-one mentorship and career guidance from industry experts with proven track records.</p>
+                    <div class="mt-6">
+                        <span class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold">1-on-1 Sessions</span>
+                    </div>
+                </div>
+                
+                <div class="premium-card p-8 rounded-3xl text-center" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-certificate text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Industry Certificates</h3>
+                    <p class="text-gray-600 leading-relaxed">Earn recognized certificates that boost your professional profile and career prospects.</p>
+                    <div class="mt-6">
+                        <span class="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold">Verified Certificates</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section id="courses" class="py-20 bg-gradient-to-br from-gray-50 to-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">Premium Course Collection</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose from our carefully curated selection of life-changing courses</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Course 1 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 flex items-center justify-center relative">
+                        <i class="fas fa-magnet text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Bestseller</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Magnet Mode Mastery</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Master the art of attraction and influence in personal and professional life with proven psychological techniques.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(4.9)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">2.5k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹599</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course 2 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="h-56 bg-gradient-to-br from-blue-500 via-cyan-500 to-teal-500 flex items-center justify-center relative">
+                        <i class="fas fa-code text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Hot</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Programming & Data Science</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Complete programming bootcamp with data science specialization. From zero to hero in 12 weeks.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-gray-300"></i>
+                                <span class="text-sm text-gray-600 ml-2">(4.7)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">1.8k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹1,299</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course 3 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="600">
+                    <div class="h-56 bg-gradient-to-br from-green-500 via-emerald-500 to-teal-500 flex items-center justify-center relative">
+                        <i class="fas fa-palette text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">New</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Design to Dominate</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Master visual design and create stunning digital experiences that convert and captivate audiences.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(5.0)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">950 students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹2,299</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Course 4 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="800">
+                    <div class="h-56 bg-gradient-to-br from-yellow-500 via-orange-500 to-red-500 flex items-center justify-center relative">
+                        <i class="fas fa-chart-line text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Premium</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Personal Growth & Finance</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Transform your mindset and master personal finance strategies for long-term wealth building.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(4.8)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">3.2k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹3,699</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="h-56 bg-gradient-to-br from-red-500 via-pink-500 to-purple-500 flex items-center justify-center relative">
+                        <i class="fab fa-youtube text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Trending</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">YouTube Mastery Blueprint</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Build a profitable YouTube channel from scratch with proven strategies for viral content and monetization.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(4.9)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">4.1k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹6,599</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="1200">
+                    <div class="h-56 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center relative">
+                        <i class="fas fa-video text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Viral</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Reels to Riches Blueprint</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Master Instagram Reels and short-form content to build massive following and generate income streams.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(4.8)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">2.8k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹8,599</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 7 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="1400">
+                    <div class="h-56 bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-500 flex items-center justify-center relative">
+                        <i class="fas fa-robot text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">AI Powered</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">The AI Domination Blueprint</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Leverage artificial intelligence tools and automation to scale your business and dominate your market.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(5.0)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">1.5k students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹10,599</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 8 -->
+                <div class="premium-card rounded-3xl overflow-hidden" data-aos="fade-up" data-aos-delay="1600">
+                    <div class="h-56 bg-gradient-to-br from-amber-500 via-yellow-500 to-orange-500 flex items-center justify-center relative">
+                        <i class="fas fa-crown text-white text-5xl"></i>
+                        <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1">
+                            <span class="text-white text-sm font-semibold">Elite</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">The Billionaire Mentorship</h3>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Exclusive mentorship program with billionaire mindset training and wealth-building strategies.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600 ml-2">(5.0)</span>
+                            </div>
+                            <span class="text-sm text-gray-500">750 students</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-3xl font-bold course-price">₹15,999</span>
+                            <button class="btn-premium text-sm">
+                                <i class="fas fa-shopping-cart mr-2"></i>Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-5xl font-bold text-gray-800 mb-6">Success Stories</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from our students who transformed their lives</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Arjun Sharma</h4>
+                            <p class="text-sm text-gray-600">Software Engineer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">Eagle Achievers completely transformed my career. The programming course was exceptional, and I landed my dream job within 3 months!</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full flex items-center justify-center text-white font-bold">
+                            P
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Priya Patel</h4>
+                            <p class="text-sm text-gray-600">Digital Marketer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">The Design to Dominate course opened up a whole new world for me. I'm now running my own successful design agency!</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                            R
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Rahul Kumar</h4>
+                            <p class="text-sm text-gray-600">Entrepreneur</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">The personal growth course changed my mindset completely. I've built a 6-figure business using the strategies I learned here.</p>
+                    <div class="flex mt-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-gradient relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-8" data-aos="fade-up">
+                Ready to Transform Your Life?
+            </h2>
+            <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+                Join over 10,000 successful students who have already transformed their lives with Eagle Achievers. Your journey to success starts today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center" data-aos="fade-up" data-aos-delay="400">
+                <button class="glass-card text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-white hover:text-purple-600 transition-all duration-300 transform hover:scale-105" onclick="document.querySelector('#courses').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-rocket mr-3"></i>Start Learning Today
+                </button>
+                <button class="border-2 border-white text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-white hover:text-purple-600 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-phone mr-3"></i>Talk to Expert
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div data-aos="fade-up">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-600 to-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">EAGLE ACHIEVERS</h3>
+                            <p class="text-gray-400 text-sm">The Last System For Your Best Life</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">Empowering individuals to achieve extraordinary success through premium education and mentorship.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-purple-600 transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-xl font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Home</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>All Courses</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Success Stories</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <h4 class="text-xl font-bold mb-6">Support</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition flex items-center"><i class="fas fa-chevron-right mr-2 text-xs"></i>Affiliate Program</a></li>
+                    </ul>
+                </div>
+                
+                <div data-aos="fade-up" data-aos-delay="600">
+                    <h4 class="text-xl font-bold mb-6">Contact Info</h4>
+                    <div class="space-y-4 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-purple-400"></i>
+                            <span>+91 6005653273</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-purple-400"></i>
+                            <span>info@eagleachievers.com</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 text-purple-400 mt-1"></i>
+                            <span>Srinagar, Jammu & Kashmir, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Eagle Achievers. All rights reserved. | Designed with ❤️ for Success</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Video Modal -->
+    <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="relative max-w-4xl w-full mx-4">
+            <button id="closeVideoModal" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="bg-black rounded-2xl overflow-hidden shadow-2xl">
+                <video id="demoVideo" class="w-full h-auto" controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea'/%3E%3Cstop offset='100%25' style='stop-color:%23764ba2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23bg)'/%3E%3Ccircle cx='400' cy='225' r='80' fill='white' opacity='0.9'/%3E%3Cpath d='M370 200 L370 250 L430 225 Z' fill='%23667eea'/%3E%3Ctext x='400' y='300' text-anchor='middle' fill='white' font-family='Arial' font-size='28' font-weight='bold'%3EAffiliate Marketing Mastery%3C/text%3E%3Ctext x='400' y='330' text-anchor='middle' fill='white' font-family='Arial' font-size='18' opacity='0.9'%3EEarn $10K+ Monthly with Proven Strategies%3C/text%3E%3Ctext x='400' y='360' text-anchor='middle' fill='white' font-family='Arial' font-size='14' opacity='0.7'%3EStep-by-Step Blueprint to Financial Freedom%3C/text%3E%3Crect x='50' y='50' width='120' height='60' rx='10' fill='white' opacity='0.2'/%3E%3Ctext x='110' y='85' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3E$10,000%3C/text%3E%3Crect x='630' y='50' width='120' height='60' rx='10' fill='white' opacity='0.2'/%3E%3Ctext x='690' y='85' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3E30 Days%3C/text%3E%3Cpath d='M200 380 Q400 340 600 380' stroke='white' stroke-width='3' fill='none' opacity='0.6'/%3E%3Ccircle cx='200' cy='380' r='8' fill='%2325d366'/%3E%3Ccircle cx='400' cy='360' r='8' fill='%23ffd700'/%3E%3Ccircle cx='600' cy='380' r='8' fill='%23ff6b6b'/%3E%3C/svg%3E">
+                    <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                    <p class="text-white p-8 text-center">
+                        Your browser doesn't support video playback. 
+                        <a href="https://www.youtube.com/watch?v=X0PmsDMtVjE" target="_blank" class="text-blue-400 underline">
+                            Watch Affiliate Marketing Tutorial on YouTube instead
+                        </a>
+                    </p>
+                </video>
+                <div class="p-6 bg-gray-900 text-white">
+                    <h3 class="text-2xl font-bold mb-2">🚀 Affiliate Marketing Mastery - Demo Preview</h3>
+                    <p class="text-gray-300 mb-4">Discover the exact strategies our students use to earn $10,000+ monthly through affiliate marketing. This exclusive preview shows you the proven blueprint that has helped thousands achieve financial freedom.</p>
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-green-400 font-bold text-lg">$10K+</div>
+                            <div class="text-gray-400 text-sm">Monthly Earnings</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-blue-400 font-bold text-lg">30 Days</div>
+                            <div class="text-gray-400 text-sm">To First Sale</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-purple-400 font-bold text-lg">95%</div>
+                            <div class="text-gray-400 text-sm">Success Rate</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                <i class="fas fa-circle mr-1"></i>LIVE
+                            </span>
+                            <span class="text-gray-400">
+                                <i class="fas fa-eye mr-1"></i>3.8K watching
+                            </span>
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                <i class="fas fa-dollar-sign mr-1"></i>High Converting
+                            </span>
+                        </div>
+                        <button class="btn-premium" onclick="document.querySelector('#videoModal').classList.add('hidden')">
+                            <i class="fas fa-rocket mr-2"></i>Start Earning Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="relative max-w-md w-full mx-4">
+            <button id="closeLoginModal" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="bg-white rounded-3xl overflow-hidden shadow-2xl">
+                <!-- Signup Slide -->
+                <div id="signupSlide" class="p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-plus text-white text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h2>
+                        <p class="text-gray-600">Join Eagle Achievers today</p>
+                    </div>
+                    
+                    <form class="space-y-6" id="signupForm">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Enter your phone number" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Password</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Create a strong password" required>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-premium py-4 text-lg">
+                            <i class="fas fa-user-plus mr-2"></i>Create Account
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <p class="text-gray-600">Already have an account? 
+                            <button id="showLoginSlide" class="text-purple-600 font-semibold hover:underline">Login here</button>
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Login Slide -->
+                <div id="loginSlide" class="p-8 hidden">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-sign-in-alt text-white text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Welcome Back</h2>
+                        <p class="text-gray-600">Login to your account</p>
+                    </div>
+                    
+                    <form class="space-y-6" id="loginForm">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="loginEmail" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Password</label>
+                            <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <div class="text-right">
+                            <button type="button" id="forgotPasswordBtn" class="text-purple-600 text-sm hover:underline transition">
+                                Forgot Password?
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-premium py-4 text-lg">
+                            <i class="fas fa-sign-in-alt mr-2"></i>Login
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-6">
+                        <p class="text-gray-600">Don't have an account? 
+                            <button id="showSignupSlide" class="text-purple-600 font-semibold hover:underline">Sign up here</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+        <div class="relative max-w-2xl w-full mx-4">
+            <button id="closeProfileModal" class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="bg-white rounded-3xl overflow-hidden shadow-2xl">
+                <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-3xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold" id="profileName">Welcome!</h2>
+                            <p class="text-white/80" id="profileEmail">user@example.com</p>
+                            <div class="flex items-center mt-2">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                    <i class="fas fa-check-circle mr-1"></i>Verified
+                                </span>
+                                <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold ml-2">
+                                    <i class="fas fa-crown mr-1"></i>Premium Member
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-8">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Personal Information -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-user-circle text-purple-600 mr-2"></i>
+                                Personal Information
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-xl">
+                                    <label class="block text-sm font-semibold text-gray-600 mb-1">Full Name</label>
+                                    <p class="text-gray-800 font-medium" id="displayName">-</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl">
+                                    <label class="block text-sm font-semibold text-gray-600 mb-1">Email Address</label>
+                                    <p class="text-gray-800 font-medium" id="displayEmail">-</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl">
+                                    <label class="block text-sm font-semibold text-gray-600 mb-1">Phone Number</label>
+                                    <p class="text-gray-800 font-medium" id="displayPhone">-</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-xl">
+                                    <label class="block text-sm font-semibold text-gray-600 mb-1">Member Since</label>
+                                    <p class="text-gray-800 font-medium" id="displayJoinDate">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Earnings Overview -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-dollar-sign text-green-600 mr-2"></i>
+                                Earnings Overview
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-green-600">Today's Earning</p>
+                                            <p class="text-2xl font-bold text-green-800" id="todayEarning">₹0</p>
+                                        </div>
+                                        <i class="fas fa-calendar-day text-3xl text-green-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-blue-600">7 Days Earning</p>
+                                            <p class="text-2xl font-bold text-blue-800" id="weekEarning">₹0</p>
+                                        </div>
+                                        <i class="fas fa-calendar-week text-3xl text-blue-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-xl border border-purple-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-purple-600">30 Days Earning</p>
+                                            <p class="text-2xl font-bold text-purple-800" id="monthEarning">₹0</p>
+                                        </div>
+                                        <i class="fas fa-calendar-alt text-3xl text-purple-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-4 rounded-xl border border-yellow-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-yellow-600">All Time Earning</p>
+                                            <p class="text-2xl font-bold text-yellow-800" id="allTimeEarning">₹0</p>
+                                        </div>
+                                        <i class="fas fa-infinity text-3xl text-yellow-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Statistics -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-chart-bar text-purple-600 mr-2"></i>
+                                Account Statistics
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-xl border border-green-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-green-600">Courses Enrolled</p>
+                                            <p class="text-2xl font-bold text-green-800" id="enrolledCourses">0</p>
+                                        </div>
+                                        <i class="fas fa-graduation-cap text-3xl text-green-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-xl border border-blue-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-blue-600">Certificates Earned</p>
+                                            <p class="text-2xl font-bold text-blue-800" id="certificatesEarned">0</p>
+                                        </div>
+                                        <i class="fas fa-certificate text-3xl text-blue-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-xl border border-purple-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-purple-600">Learning Hours</p>
+                                            <p class="text-2xl font-bold text-purple-800" id="learningHours">0</p>
+                                        </div>
+                                        <i class="fas fa-clock text-3xl text-purple-600"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-4 rounded-xl border border-yellow-200">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-semibold text-yellow-600">Achievement Points</p>
+                                            <p class="text-2xl font-bold text-yellow-800" id="achievementPoints">100</p>
+                                        </div>
+                                        <i class="fas fa-trophy text-3xl text-yellow-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="mt-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-history text-purple-600 mr-2"></i>
+                            Recent Activity
+                        </h3>
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="space-y-4" id="recentActivity">
+                                <div class="flex items-center space-x-4 p-3 bg-white rounded-lg shadow-sm">
+                                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-user-plus text-green-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-gray-800">Account Created</p>
+                                        <p class="text-sm text-gray-600">Welcome to Eagle Achievers!</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Just now</span>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 p-3 bg-white rounded-lg shadow-sm">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-gift text-blue-600"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-gray-800">Welcome Bonus</p>
+                                        <p class="text-sm text-gray-600">100 achievement points added</p>
+                                    </div>
+                                    <span class="text-sm text-gray-500">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        <button class="btn-premium flex-1" onclick="document.querySelector('#courses').scrollIntoView({behavior: 'smooth'}); document.getElementById('profileModal').classList.add('hidden');">
+                            <i class="fas fa-graduation-cap mr-2"></i>Browse Courses
+                        </button>
+                        <button class="border-2 border-purple-600 text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-600 hover:text-white transition flex-1" id="editProfileBtn">
+                            <i class="fas fa-edit mr-2"></i>Edit Profile
+                        </button>
+                        <button class="border-2 border-gray-300 text-gray-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition" onclick="document.getElementById('profileModal').classList.add('hidden')">
+                            <i class="fas fa-times mr-2"></i>Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/916005653273?text=Hi! I'm interested in Eagle Achievers courses. Can you help me?" target="_blank" class="whatsapp-pulse">
+        <i class="fab fa-whatsapp" style="margin-top: 19px;"></i>
+    </a>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Stats Counter Animation
+        const counters = document.querySelectorAll('.stats-counter');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const count = parseInt(counter.innerText);
+                const increment = target / 100;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + (counter.getAttribute('data-count') === '95' ? '%' : counter.getAttribute('data-count') === '24' ? '/7' : '+');
+                }
+            });
+        };
+
+        // Trigger counter animation when in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        counters.forEach(counter => {
+            observer.observe(counter);
+        });
+
+        // Particles Animation
+        const createParticles = () => {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                container.appendChild(particle);
+            }
+        };
+
+        createParticles();
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Course Enrollment
+        document.querySelectorAll('.btn-premium').forEach(button => {
+            if (button.textContent.includes('Enroll Now')) {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.premium-card');
+                    const courseName = card.querySelector('h3').textContent;
+                    const price = card.querySelector('.course-price').textContent;
+                    
+                    // Enhanced enrollment simulation
+                    const modal = document.createElement('div');
+                    modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                    modal.innerHTML = `
+                        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 text-center">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-check text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Enrollment Initiated!</h3>
+                            <p class="text-gray-600 mb-6">You're about to enroll in <strong>${courseName}</strong> for <strong>${price}</strong></p>
+                            <div class="flex gap-4">
+                                <button class="btn-premium flex-1" onclick="window.open('https://wa.me/916005653273?text=Hi! I want to enroll in ${courseName} for ${price}', '_blank')">
+                                    <i class="fab fa-whatsapp mr-2"></i>Continue on WhatsApp
+                                </button>
+                                <button class="border-2 border-gray-300 text-gray-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition" onclick="this.closest('.fixed').remove()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                });
+            }
+        });
+
+        // Enhanced Typing Animation
+        const typingText = document.querySelector('.typing-animation');
+        if (typingText) {
+            const text = typingText.textContent;
+            typingText.textContent = '';
+            let i = 0;
+            
+            const typeWriter = () => {
+                if (i < text.length) {
+                    typingText.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            setTimeout(typeWriter, 1500);
+        }
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-gradient');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Demo Video Modal
+        const watchDemoBtn = document.getElementById('watchDemoBtn');
+        const videoModal = document.getElementById('videoModal');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        const demoVideo = document.getElementById('demoVideo');
+
+        watchDemoBtn.addEventListener('click', () => {
+            videoModal.classList.remove('hidden');
+            // Auto-play video when modal opens
+            setTimeout(() => {
+                demoVideo.play().catch(e => {
+                    console.log('Auto-play prevented by browser');
+                });
+            }, 300);
+        });
+
+        closeVideoModal.addEventListener('click', () => {
+            videoModal.classList.add('hidden');
+            demoVideo.pause();
+            demoVideo.currentTime = 0;
+        });
+
+        // Close modal when clicking outside
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.add('hidden');
+                demoVideo.pause();
+                demoVideo.currentTime = 0;
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+                videoModal.classList.add('hidden');
+                demoVideo.pause();
+                demoVideo.currentTime = 0;
+            }
+        });
+
+        // Login/Signup Modal
+        const loginSignupBtn = document.getElementById('loginSignupBtn');
+        const mobileLoginSignupBtn = document.getElementById('mobileLoginSignupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const signupSlide = document.getElementById('signupSlide');
+        const loginSlide = document.getElementById('loginSlide');
+        const showLoginSlide = document.getElementById('showLoginSlide');
+        const showSignupSlide = document.getElementById('showSignupSlide');
+        const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+        const loginForm = document.getElementById('loginForm');
+        const loginEmail = document.getElementById('loginEmail');
+
+        // Open modal
+        loginSignupBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+        });
+
+        mobileLoginSignupBtn.addEventListener('click', () => {
+            loginModal.classList.remove('hidden');
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close modal
+        closeLoginModal.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Switch to login slide
+        showLoginSlide.addEventListener('click', () => {
+            signupSlide.classList.add('hidden');
+            loginSlide.classList.remove('hidden');
+        });
+
+        // Switch to signup slide
+        showSignupSlide.addEventListener('click', () => {
+            loginSlide.classList.add('hidden');
+            signupSlide.classList.remove('hidden');
+        });
+
+        // Forgot password functionality
+        forgotPasswordBtn.addEventListener('click', () => {
+            const email = loginEmail.value.trim();
+            
+            if (!email) {
+                // Show error if no email entered
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i>Please enter your email address first';
+                document.body.appendChild(errorDiv);
+                
+                setTimeout(() => {
+                    errorDiv.remove();
+                }, 3000);
+                
+                loginEmail.focus();
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i>Please enter a valid email address';
+                document.body.appendChild(errorDiv);
+                
+                setTimeout(() => {
+                    errorDiv.remove();
+                }, 3000);
+                
+                loginEmail.focus();
+                return;
+            }
+
+            // Simulate sending reset email
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            successDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <div>
+                        <div class="font-semibold">Password reset email sent!</div>
+                        <div class="text-sm opacity-90">Check your inbox at ${email}</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+
+            // Simulate email sending (in real app, this would be an API call)
+            console.log(`Password reset email sent to: ${email}`);
+        });
+
+        // User data storage
+        let currentUser = null;
+
+        // Signup form submission
+        const signupForm = document.getElementById('signupForm');
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(signupForm);
+            const userData = {
+                name: signupForm.querySelector('input[type="text"]').value,
+                email: signupForm.querySelector('input[type="email"]').value,
+                phone: signupForm.querySelector('input[type="tel"]').value,
+                joinDate: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }),
+                enrolledCourses: 0,
+                certificatesEarned: 0,
+                learningHours: 0,
+                achievementPoints: 100,
+                todayEarning: 0,
+                weekEarning: 0,
+                monthEarning: 0,
+                allTimeEarning: 0
+            };
+            
+            // Store user data
+            currentUser = userData;
+            localStorage.setItem('eagleAchieversUser', JSON.stringify(userData));
+            
+            // Simulate signup process
+            const submitBtn = signupForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Close modal first
+                loginModal.classList.add('hidden');
+                
+                // Update login button to show profile
+                updateLoginButton();
+                
+                // Show success message
+                const successDiv = document.createElement('div');
+                successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                successDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Account created successfully! Welcome to Eagle Achievers!';
+                document.body.appendChild(successDiv);
+                
+                // Smooth scroll to courses section after a brief delay
+                setTimeout(() => {
+                    successDiv.remove();
+                    document.querySelector('#courses').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Add a welcome highlight effect to courses section
+                    const coursesSection = document.querySelector('#courses');
+                    coursesSection.style.background = 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)';
+                    coursesSection.style.transition = 'background 1s ease';
+                    
+                    setTimeout(() => {
+                        coursesSection.style.background = '';
+                    }, 3000);
+                }, 2000);
+                
+                // Reset form
+                signupForm.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate login process
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Logging in...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Simulate successful login
+                loginModal.classList.add('hidden');
+                
+                const successDiv = document.createElement('div');
+                successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                successDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Welcome back! Login successful.';
+                document.body.appendChild(successDiv);
+                
+                setTimeout(() => {
+                    successDiv.remove();
+                }, 3000);
+                
+                // Reset form
+                loginForm.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) {
+                loginModal.classList.add('hidden');
+            }
+        });
+
+        // Profile Modal Functions
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModal = document.getElementById('closeProfileModal');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+
+        // Update login button to show profile when user is logged in
+        function updateLoginButton() {
+            if (currentUser) {
+                loginSignupBtn.innerHTML = `<i class="fas fa-user-circle mr-2"></i>${currentUser.name.split(' ')[0]}`;
+                mobileLoginSignupBtn.innerHTML = `<i class="fas fa-user-circle mr-2"></i>${currentUser.name.split(' ')[0]}`;
+                
+                // Change click handlers to show profile
+                loginSignupBtn.onclick = showProfile;
+                mobileLoginSignupBtn.onclick = showProfile;
+            }
+        }
+
+        // Show user profile
+        function showProfile() {
+            if (!currentUser) return;
+            
+            // Update profile modal with user data
+            document.getElementById('profileName').textContent = `Welcome, ${currentUser.name.split(' ')[0]}!`;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('displayName').textContent = currentUser.name;
+            document.getElementById('displayEmail').textContent = currentUser.email;
+            document.getElementById('displayPhone').textContent = currentUser.phone;
+            document.getElementById('displayJoinDate').textContent = currentUser.joinDate;
+            document.getElementById('enrolledCourses').textContent = currentUser.enrolledCourses;
+            document.getElementById('certificatesEarned').textContent = currentUser.certificatesEarned;
+            document.getElementById('learningHours').textContent = currentUser.learningHours;
+            document.getElementById('achievementPoints').textContent = currentUser.achievementPoints;
+            document.getElementById('todayEarning').textContent = '₹' + currentUser.todayEarning;
+            document.getElementById('weekEarning').textContent = '₹' + currentUser.weekEarning;
+            document.getElementById('monthEarning').textContent = '₹' + currentUser.monthEarning;
+            document.getElementById('allTimeEarning').textContent = '₹' + currentUser.allTimeEarning;
+            
+            profileModal.classList.remove('hidden');
+            mobileMenu.classList.remove('active');
+        }
+
+        // Close profile modal
+        closeProfileModal.addEventListener('click', () => {
+            profileModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        profileModal.addEventListener('click', (e) => {
+            if (e.target === profileModal) {
+                profileModal.classList.add('hidden');
+            }
+        });
+
+        // Edit profile functionality
+        editProfileBtn.addEventListener('click', () => {
+            const editModal = document.createElement('div');
+            editModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            editModal.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-md mx-4">
+                    <h3 class="text-2xl font-bold mb-6 text-center">Edit Profile</h3>
+                    <form id="editForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" value="${currentUser.name}" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                            <input type="tel" value="${currentUser.phone}" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500" required>
+                        </div>
+                        <div class="flex gap-4 mt-6">
+                            <button type="submit" class="btn-premium flex-1">
+                                <i class="fas fa-save mr-2"></i>Save Changes
+                            </button>
+                            <button type="button" class="border-2 border-gray-300 text-gray-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition" onclick="this.closest('.fixed').remove()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(editModal);
+            
+            // Handle form submission
+            editModal.querySelector('#editForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newName = editModal.querySelector('input[type="text"]').value;
+                const newPhone = editModal.querySelector('input[type="tel"]').value;
+                
+                // Update user data
+                currentUser.name = newName;
+                currentUser.phone = newPhone;
+                localStorage.setItem('eagleAchieversUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateLoginButton();
+                showProfile();
+                
+                // Show success message
+                const successDiv = document.createElement('div');
+                successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+                successDiv.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Profile updated successfully!';
+                document.body.appendChild(successDiv);
+                
+                setTimeout(() => {
+                    successDiv.remove();
+                }, 3000);
+                
+                editModal.remove();
+            });
+        });
+
+        // Check for existing user on page load
+        window.addEventListener('load', () => {
+            const savedUser = localStorage.getItem('eagleAchieversUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                
+                // Add earnings data if not present (for existing users)
+                if (!currentUser.hasOwnProperty('todayEarning')) {
+                    currentUser.todayEarning = 0;
+                    currentUser.weekEarning = 0;
+                    currentUser.monthEarning = 0;
+                    currentUser.allTimeEarning = 0;
+                    localStorage.setItem('eagleAchieversUser', JSON.stringify(currentUser));
+                }
+                
+                updateLoginButton();
+            }
+            
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a7eb1f9274ff67',t:'MTc1NDQxMzkzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
